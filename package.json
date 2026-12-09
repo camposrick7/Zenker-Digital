@@ -1,0 +1,18 @@
+{
+  "name": "doce-encanto-loja",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Loja Doce Encanto Chocolates: panetone com entrega, PIX e cartão via Mercado Pago",
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server/index.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch server/index.js",
+    "dev:mock": "node --disable-warning=ExperimentalWarning scripts/dev-mock.js",
+    "hash-password": "node scripts/hash-password.js",
+    "test": "node --disable-warning=ExperimentalWarning --test --test-concurrency=1 \"test/**/*.test.js\""
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

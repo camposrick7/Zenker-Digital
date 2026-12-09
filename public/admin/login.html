@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel · Doce Encanto</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/img/logo-emblem.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <script type="module" src="/js/admin-login.js"></script>
+</head>
+<body>
+  <main class="login-wrap">
+    <form class="card login-card" id="login-form" novalidate>
+      <img src="/img/logo-dark.svg" alt="Doce Encanto — Panetones Especiais" style="width:100%;max-width:320px;margin:0 auto 8px">
+      <p class="eyebrow" style="text-align:center;margin-top:-8px">Painel administrativo</p>
+      <div class="field"><label for="user">Usuário</label><input id="user" autocomplete="username" required value="admin"></div>
+      <div class="field" style="margin-top:12px"><label for="password">Senha</label><input id="password" type="password" autocomplete="current-password" required></div>
+      <div id="login-error" class="alert alert-error" role="alert" hidden></div>
+      <button class="btn btn-gold btn-block" style="margin-top:18px" type="submit" id="login-btn">Entrar</button>
+    </form>
+  </main>
+</body>
+</html>

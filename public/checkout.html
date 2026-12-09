@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Finalizar compra · Doce Encanto</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#1d0c06">
+  <link rel="icon" href="/img/logo-emblem.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/checkout.js"></script>
+</head>
+<body>
+  <main class="checkout">
+    <div class="container">
+      <div class="section-head" style="margin-bottom:28px">
+        <div class="eyebrow">Checkout seguro</div>
+        <h1 style="font-size:clamp(2rem,4vw,2.8rem)">Finalizar <span class="gold-text">compra</span></h1>
+      </div>
+
+      <div id="empty-cart" class="card" style="text-align:center" hidden>
+        <p>Seu carrinho está vazio.</p>
+        <a class="btn btn-gold" href="/">Escolher panetone</a>
+      </div>
+
+      <div class="checkout-grid" id="checkout" hidden>
+        <div>
+          <form id="checkout-form" novalidate>
+            <section class="card step" id="step-customer">
+              <div class="step-title"><span class="n">1</span><h2>Seus dados</h2></div>
+              <div class="field"><label for="name">Nome completo</label><input id="name" name="name" autocomplete="name" required><span class="error" data-for="name"></span></div>
+              <div class="grid-2" style="margin-top:10px">
+                <div class="field"><label for="email">E-mail</label><input id="email" name="email" type="email" autocomplete="email" required><span class="error" data-for="email"></span></div>
+                <div class="field"><label for="phone">Celular (WhatsApp)</label><input id="phone" name="phone" inputmode="tel" autocomplete="tel-national" placeholder="(00) 00000-0000" required><span class="error" data-for="phone"></span></div>
+              </div>
+              <div class="grid-2" style="margin-top:10px">
+                <div class="field"><label for="cpf">CPF</label><input id="cpf" name="cpf" inputmode="numeric" placeholder="000.000.000-00" required><span class="error" data-for="cpf"></span></div>
+              </div>
+            </section>
+
+            <section class="card step" id="step-address">
+              <div class="step-title"><span class="n">2</span><h2>Endereço de entrega</h2></div>
+              <p class="hint" style="margin-top:-8px">Somente entrega — não há retirada na loja.</p>
+              <div class="grid-2">
+                <div class="field"><label for="cep">CEP</label><input id="cep" name="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" required><span class="error" data-for="cep"></span></div>
+                <div class="field" style="justify-content:flex-end"><span class="hint" id="cep-status" aria-live="polite"></span></div>
+              </div>
+              <div id="address-rest">
+                <div class="grid-3" style="margin-top:10px">
+                  <div class="field"><label for="street">Rua / Avenida</label><input id="street" name="street" autocomplete="address-line1" required><span class="error" data-for="street"></span></div>
+                  <div class="field"><label for="number">Número</label><input id="number" name="number" required><span class="error" data-for="number"></span></div>
+                  <div class="field"><label for="complement">Complemento</label><input id="complement" name="complement" autocomplete="address-line2" placeholder="Apto, bloco…"><span class="error" data-for="complement"></span></div>
+                </div>
+                <div class="grid-3" style="margin-top:10px">
+                  <div class="field"><label for="neighborhood">Bairro</label><input id="neighborhood" name="neighborhood" required><span class="error" data-for="neighborhood"></span></div>
+                  <div class="field"><label for="uf">UF</label><select id="uf" name="uf" required><option value="">—</option></select><span class="error" data-for="uf"></span></div>
+                  <div class="field"><label for="city">Cidade</label><input id="city" name="city" autocomplete="address-level2" required><span class="error" data-for="city"></span></div>
+                </div>
+                <div class="field" style="margin-top:10px"><label for="reference">Ponto de referência (opcional)</label><input id="reference" name="reference"></div>
+              </div>
+            </section>
+
+            <div id="form-error" class="alert alert-error" role="alert" hidden></div>
+            <button class="btn btn-gold btn-block" id="to-payment" type="submit">Revisar e ir para o pagamento</button>
+          </form>
+
+          <section class="card step" id="step-review" hidden>
+            <div class="step-title"><span class="n">3</span><h2>Resumo do pedido</h2></div>
+            <div class="order-locked">
+              <div class="review-list" id="review-list"></div>
+              <button class="btn btn-ghost btn-sm" id="edit-order" type="button">Alterar dados</button>
+            </div>
+          </section>
+
+          <section class="card step" id="step-payment" hidden>
+            <div class="step-title"><span class="n">4</span><h2>Pagamento</h2></div>
+            <div class="pay-tabs" role="group" aria-label="Forma de pagamento">
+              <button class="pay-tab" type="button" data-method="pix" aria-pressed="false">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l3 3-3 3-3-3zM6 9l3 3-3 3-3-3zM18 9l3 3-3 3-3-3zM12 15l3 3-3 3-3-3z"/></svg>
+                <span><strong>PIX</strong><small>Aprovação imediata</small></span>
+              </button>
+              <button class="pay-tab" type="button" data-method="card" aria-pressed="false">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+                <span><strong>Cartão de crédito</strong><small>Em até <span id="inst-max">12</span>x</small></span>
+              </button>
+            </div>
+            <div id="pay-error" class="alert alert-error" role="alert" hidden></div>
+
+            <div id="pix-panel" hidden>
+              <div id="pix-start">
+                <p class="hint">Gere o código e pague no app do seu banco. A confirmação é automática.</p>
+                <button class="btn btn-gold btn-block" id="pix-generate" type="button">Gerar código PIX</button>
+              </div>
+              <div class="pix-box" id="pix-box" hidden>
+                <p>Escaneie o QR Code no app do seu banco:</p>
+                <img id="pix-qr" alt="QR Code PIX">
+                <p class="hint">Ou copie o código PIX (copia e cola):</p>
+                <div class="copy-row field">
+                  <input id="pix-code" readonly aria-label="Código PIX copia e cola">
+                  <button class="btn btn-gold btn-sm" id="pix-copy" type="button">Copiar</button>
+                </div>
+                <p style="margin-top:16px"><span class="spinner" aria-hidden="true"></span> Aguardando pagamento… <span class="countdown" id="pix-countdown"></span></p>
+                <p class="hint">Esta página atualiza sozinha quando o pagamento for confirmado.</p>
+              </div>
+            </div>
+
+            <div id="card-panel" hidden>
+              <div id="cardPaymentBrick_container"></div>
+              <div id="card-loading" class="hint"><span class="spinner" aria-hidden="true"></span> Carregando formulário seguro do Mercado Pago…</div>
+            </div>
+
+            <div class="secure-note">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+              Pagamento processado pelo Mercado Pago. Os dados do cartão não passam pelo nosso servidor.
+            </div>
+          </section>
+        </div>
+
+        <aside class="card summary" aria-label="Resumo">
+          <h2 style="font-size:1.4rem">Seu pedido</h2>
+          <div class="item">
+            <img id="sum-img" src="/img/panetone.svg" alt="">
+            <div>
+              <div id="sum-name" style="font-weight:600">Panetone</div>
+              <div class="hint" id="sum-unit"></div>
+              <div class="qty" style="margin-top:8px" id="sum-qty-ctl">
+                <button type="button" id="sq-minus" aria-label="Diminuir">−</button>
+                <input id="sq" type="number" min="1" aria-label="Quantidade">
+                <button type="button" id="sq-plus" aria-label="Aumentar">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="totals">
+            <div><span>Produtos</span><strong id="sum-subtotal">—</strong></div>
+            <div><span>Entrega</span><strong id="sum-shipping">informe o CEP</strong></div>
+            <div class="total"><span>Total</span><span class="gold-text" id="sum-total">—</span></div>
+          </div>
+          <p class="hint" id="sum-eta" style="margin-top:12px"></p>
+        </aside>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

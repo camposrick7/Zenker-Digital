@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel · Doce Encanto</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/img/logo-emblem.svg" type="image/svg+xml">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <script type="module" src="/js/admin.js"></script>
+</head>
+<body class="admin">
+  <div class="admin-shell">
+    <aside class="admin-side">
+      <a class="brand" href="/admin"><img src="/img/logo-dark.svg" alt="Doce Encanto" class="brand-logo" style="height:48px"></a>
+      <nav class="admin-nav" aria-label="Painel">
+        <a href="#/visao-geral" data-tab="visao-geral">Faturamento</a>
+        <a href="#/pedidos" data-tab="pedidos">Pedidos</a>
+        <a href="#/pagamentos" data-tab="pagamentos">Pagamentos</a>
+        <a href="#/produto" data-tab="produto">Produto e estoque</a>
+        <a href="#/frete" data-tab="frete">Frete</a>
+        <a href="#/notificacoes" data-tab="notificacoes">Notificações MP</a>
+      </nav>
+      <div class="admin-side-foot">
+        <a href="/" target="_blank" rel="noopener">Ver loja ↗</a>
+        <button class="link-btn" id="logout" type="button">Sair</button>
+      </div>
+    </aside>
+    <main class="admin-main" id="admin-main" aria-live="polite"></main>
+  </div>
+  <div class="modal-backdrop" id="modal" hidden><div class="modal card" role="dialog" aria-modal="true" id="modal-body"></div></div>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140" role="img" aria-label="Laço vermelho">
+  <defs>
+    <linearGradient id="r1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e4313f"/><stop offset=".55" stop-color="#b3121f"/><stop offset="1" stop-color="#6d0810"/>
+    </linearGradient>
+    <linearGradient id="r2" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e4313f"/><stop offset=".55" stop-color="#b3121f"/><stop offset="1" stop-color="#6d0810"/>
+    </linearGradient>
+  </defs>
+  <path d="M112 70 C 80 20, 20 8, 14 40 C 8 72, 70 84, 112 78 Z" fill="url(#r1)"/>
+  <path d="M128 70 C 160 20, 220 8, 226 40 C 232 72, 170 84, 128 78 Z" fill="url(#r2)"/>
+  <path d="M106 80 C 90 100, 70 120, 56 136 L 80 132 L 92 140 C 104 118, 112 98, 116 82 Z" fill="url(#r1)"/>
+  <path d="M134 80 C 150 100, 170 120, 184 136 L 160 132 L 148 140 C 136 118, 128 98, 124 82 Z" fill="url(#r2)"/>
+  <path d="M40 38 C 60 30, 90 46, 108 68" stroke="#ff8a93" stroke-opacity=".45" stroke-width="4" fill="none"/>
+  <path d="M200 38 C 180 30, 150 46, 132 68" stroke="#ff8a93" stroke-opacity=".35" stroke-width="4" fill="none"/>
+  <rect x="104" y="58" width="32" height="30" rx="9" fill="url(#r1)"/>
+  <rect x="108" y="62" width="24" height="8" rx="4" fill="#ff8a93" opacity=".35"/>
+</svg>

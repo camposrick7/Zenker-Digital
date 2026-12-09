@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doce Encanto · Panetones Especiais · Natal com entrega</title>
+  <meta name="description" content="Panetone para o seu Natal, entregue no seu endereço. Pague com PIX ou cartão de crédito pelo Mercado Pago.">
+  <meta name="theme-color" content="#1d0c06">
+  <link rel="icon" href="/img/logo-emblem.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <script type="module" src="/js/store.js"></script>
+</head>
+<body>
+  <main>
+    <section class="hero" id="produto">
+      <div class="container hero-grid">
+        <div class="showcase">
+          <div class="ring"></div>
+          <img class="product-img" id="product-img" src="/img/panetone.svg" alt="Panetone" width="400" height="400">
+          <img class="bow" src="/img/laco.svg" alt="" width="240" height="140">
+          <div class="discount-badge" id="discount-badge" hidden><div><strong id="discount-pct">-67%</strong><small>NATAL</small></div></div>
+        </div>
+
+        <div class="product-info">
+          <div class="divider">EDIÇÃO DE NATAL</div>
+          <h1 id="product-name" class="gold-text">Panetone</h1>
+          <p class="lead" id="product-desc"></p>
+
+          <div class="price-box">
+            <div class="price-old" id="price-old" hidden></div>
+            <div class="price-now gold-text" id="price-now">—</div>
+            <div class="price-note">por unidade · frete calculado pelo CEP</div>
+
+            <div class="buy-row">
+              <div class="qty" role="group" aria-label="Quantidade">
+                <button type="button" id="qty-minus" aria-label="Diminuir quantidade">−</button>
+                <input id="qty" type="number" inputmode="numeric" min="1" value="1" aria-label="Quantidade">
+                <button type="button" id="qty-plus" aria-label="Aumentar quantidade">+</button>
+              </div>
+              <div class="hint" id="max-note"></div>
+            </div>
+            <div class="subtotal-line">
+              <span>Subtotal dos produtos</span>
+              <strong id="subtotal" class="gold-text">—</strong>
+            </div>
+            <div class="stock-note" id="stock-note" hidden></div>
+            <div class="cta-row">
+              <button class="btn btn-gold" id="add-cart" type="button">Adicionar ao carrinho</button>
+              <button class="btn btn-red" id="buy-now" type="button">Comprar agora</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container perks">
+        <div class="perk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+          <div><strong>Entrega em domicílio</strong><span>Levamos até o seu endereço</span></div>
+        </div>
+        <div class="perk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l3 3-3 3-3-3zM6 9l3 3-3 3-3-3zM18 9l3 3-3 3-3-3zM12 15l3 3-3 3-3-3z"/></svg>
+          <div><strong>PIX na hora</strong><span>Confirmação automática</span></div>
+        </div>
+        <div class="perk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg>
+          <div><strong>Cartão de crédito</strong><span>Em até <span id="max-inst">12</span>x pelo Mercado Pago</span></div>
+        </div>
+        <div class="perk">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>
+          <div><strong>Compra segura</strong><span>Dados protegidos de ponta a ponta</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="entrega">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Entrega</div>
+          <h2>Do nosso ateliê <span class="gold-text">até a sua mesa</span></h2>
+          <p>Trabalhamos exclusivamente com entrega. Consulte o valor do frete para o seu CEP.</p>
+        </div>
+        <div class="delivery-grid">
+          <div class="card">
+            <h3>Calcular frete</h3>
+            <form class="inline-form" id="cep-form" novalidate>
+              <label class="sr-only" for="cep-calc">CEP</label>
+              <input id="cep-calc" class="field-input" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" maxlength="9"
+                style="padding:13px 15px;border-radius:12px;background:rgba(20,8,4,.6);border:1px solid rgba(226,187,104,.25);color:var(--ivory)">
+              <button class="btn btn-gold btn-sm" type="submit">Calcular</button>
+            </form>
+            <div id="cep-result" class="hint" style="margin-top:14px" aria-live="polite"></div>
+          </div>
+          <div class="card">
+            <h3>Como funciona</h3>
+            <ol class="steps-list">
+              <li><span class="n">1</span><div>Escolha a quantidade e adicione ao carrinho.</div></li>
+              <li><span class="n">2</span><div>Informe seus dados e o endereço de entrega.</div></li>
+              <li><span class="n">3</span><div>Pague com PIX ou cartão de crédito, aqui mesmo no site.</div></li>
+              <li><span class="n">4</span><div>Com o pagamento confirmado, preparamos e enviamos seu pedido. <span id="eta-text"></span></div></li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="duvidas">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Dúvidas</div>
+          <h2>Perguntas <span class="gold-text">frequentes</span></h2>
+        </div>
+        <div class="faq">
+          <details><summary>Posso retirar na loja?</summary><p>Não. Trabalhamos somente com entrega no endereço informado na compra.</p></details>
+          <details><summary>Quando meu pedido é confirmado?</summary><p>Assim que o Mercado Pago confirma o pagamento. No PIX isso costuma levar poucos segundos; no cartão, a aprovação normalmente é imediata, mas alguns pagamentos passam por análise.</p></details>
+          <details><summary>Posso comprar mais de uma unidade?</summary><p>Sim. Escolha a quantidade desejada; o subtotal e o frete são atualizados automaticamente.</p></details>
+          <details><summary>Meus dados de cartão ficam salvos no site?</summary><p>Não. Os dados do cartão são digitados em um formulário seguro do Mercado Pago e nunca passam pelo nosso servidor.</p></details>
+          <details><summary>Como acompanho meu pedido?</summary><p>Ao finalizar, você recebe o número do pedido e um link de acompanhamento. Guarde esse link.</p></details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="drawer" id="cart-drawer" aria-label="Carrinho" aria-hidden="true">
+    <header><h2 class="gold-text">Seu carrinho</h2><button class="icon-btn" id="close-cart" aria-label="Fechar carrinho">×</button></header>
+    <div class="body" id="cart-body"></div>
+    <footer id="cart-footer"></footer>
+  </aside>
+  <div class="drawer-backdrop" id="cart-backdrop"></div>
+</body>
+</html>
