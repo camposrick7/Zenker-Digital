@@ -1,0 +1,281 @@
+.portfolio {
+  border-top: 1px solid var(--line);
+}
+.portfolio__head {
+  display: grid;
+  gap: 8px;
+  align-items: end;
+}
+.portfolio__note {
+  margin-top: 0;
+}
+.portfolio__grid {
+  margin-top: clamp(40px, 6vw, 80px);
+  display: grid;
+  gap: 56px;
+}
+
+/* Print do projeto em moldura de navegador */
+.showcase {
+  position: relative;
+  width: 100%;
+}
+.showcase__browser {
+  width: 100%;
+}
+.showcase .browser__screen {
+  aspect-ratio: auto;
+  background: #0e0e14;
+}
+.showcase__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  transform: scale(1.06);
+  transition: transform 2.2s var(--ease);
+}
+.reveal.is-in .showcase__img,
+.modal .showcase__img {
+  transform: scale(1);
+}
+
+.work {
+  --accent: var(--purple);
+}
+.work__media {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: clamp(16px, 4vw, 44px);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(80% 70% at 30% 20%, color-mix(in srgb, var(--accent) 24%, transparent), transparent 70%),
+    linear-gradient(160deg, #1a1a24, #0d0d13);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  isolation: isolate;
+  text-align: left;
+  transition: border-color 0.8s var(--ease);
+}
+.work__glow {
+  position: absolute;
+  inset: -40%;
+  z-index: -1;
+  background: conic-gradient(from 180deg at 50% 50%, transparent, color-mix(in srgb, var(--accent) 20%, transparent), transparent 40%);
+  opacity: 0;
+  transition: opacity 1.2s var(--ease);
+}
+.work__media .showcase__browser {
+  transition: transform 1.4s var(--ease), box-shadow 1.4s var(--ease);
+}
+.work__media:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+.work__media:hover .work__glow {
+  opacity: 1;
+}
+.work__media:hover .showcase__browser {
+  transform: translateY(-6px);
+}
+.work__media:hover .showcase__img {
+  transform: scale(1.025);
+}
+.work__view {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: rgba(8, 8, 12, 0.85);
+  border: 1px solid var(--line-strong);
+  backdrop-filter: blur(10px);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 500;
+  opacity: 0;
+  transform: translate(-50%, -40%) scale(0.92);
+  transition: opacity 0.7s var(--ease), transform 0.9s var(--ease);
+  pointer-events: none;
+}
+.work__media:hover .work__view,
+.work__media:focus-visible .work__view {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+}
+
+.work__info {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 18px;
+}
+.work__index {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  color: #6f6d7d;
+  padding-top: 4px;
+}
+.work__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: center;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+.work__features {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.work__features li {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 0.8rem;
+  color: #d4d2de;
+}
+.work__title {
+  margin-top: 8px;
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.work__desc {
+  margin-top: 10px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  max-width: 520px;
+}
+.work__btn {
+  grid-column: 2;
+  justify-self: start;
+  margin-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 500;
+  transition: all 0.6s var(--ease);
+}
+.work__btn:hover {
+  background: #fff;
+  color: var(--black);
+  border-color: #fff;
+}
+.work__btn svg {
+  transition: transform 0.35s var(--ease);
+}
+.work__btn:hover svg {
+  transform: rotate(45deg);
+}
+
+/* CTA no grid */
+.work-cta {
+  position: relative;
+  height: 100%;
+  padding: clamp(32px, 5vw, 56px);
+  border-radius: var(--radius-lg);
+  border: 1px dashed rgba(179, 106, 255, 0.35);
+  background:
+    radial-gradient(70% 90% at 100% 0%, rgba(139, 53, 255, 0.18), transparent 70%),
+    rgba(255, 255, 255, 0.015);
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 16px;
+}
+.work-cta__plus {
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 1px solid rgba(179, 106, 255, 0.4);
+  color: var(--purple-2);
+  box-shadow: 0 0 0 8px rgba(139, 53, 255, 0.06);
+  transition: transform 0.6s var(--ease), background 0.3s, color 0.3s;
+}
+.work-cta:hover .work-cta__plus {
+  transform: rotate(90deg);
+  background: var(--purple);
+  color: #fff;
+}
+.work-cta h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.2vw, 2.2rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  max-width: 440px;
+}
+.work-cta p {
+  color: var(--text-muted);
+  max-width: 420px;
+  margin-bottom: 8px;
+}
+
+@media (min-width: 1024px) {
+  .portfolio__head {
+    grid-template-columns: 1.3fr 1fr;
+    gap: 64px;
+  }
+  .portfolio__note {
+    justify-self: end;
+    max-width: 400px;
+  }
+  .portfolio__grid {
+    gap: 72px;
+  }
+  .work:not(.work--cta) {
+    display: grid;
+    grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr);
+    gap: 48px;
+    align-items: center;
+  }
+  .work:not(.work--cta) .work__info {
+    margin-top: 0;
+  }
+  .work-cta {
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    column-gap: 32px;
+  }
+  .work-cta h3 {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .work-cta p {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0;
+  }
+  .work-cta__plus {
+    grid-row: 1 / span 2;
+  }
+  .work-cta .btn {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+  }
+}
+
+/* No modal: telas maiores e roláveis */
+.showcase--modal {
+  max-width: 760px;
+  margin-inline: auto;
+}
+

@@ -1,0 +1,32 @@
+:root {
+  /* Paleta oficial Zenker */
+  --black: #08080c;
+  --graphite: #15151d;
+  --graphite-2: #1c1c27;
+  --purple: #8b35ff;
+  --purple-2: #b36aff;
+  --white: #ffffff;
+  --gray: #a6a6b2;
+
+  --text: #f4f3f8;
+  --text-muted: var(--gray);
+  --line: rgba(255, 255, 255, 0.08);
+  --line-strong: rgba(255, 255, 255, 0.14);
+  --purple-soft: rgba(139, 53, 255, 0.14);
+  --glow: 0 0 0 1px rgba(179, 106, 255, 0.25), 0 18px 60px -12px rgba(139, 53, 255, 0.45);
+
+  --font-display: 'Sora Variable', 'Sora', system-ui, sans-serif;
+  --font-body: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --radius-sm: 10px;
+  --radius: 18px;
+  --radius-lg: 28px;
+
+  --container: 1240px;
+  --gutter: clamp(20px, 5vw, 40px);
+  --section-y: clamp(88px, 11vw, 150px);
+  --header-h: 72px;
+
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
